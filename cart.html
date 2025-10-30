@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NafoyoBridals - Cart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fonts/fontawesome/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lato:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">NafoyoBridals</div>
+            <form class="search-form search-container" role="search">
+                <input type="text" id="search-input" placeholder="Search products..." aria-label="Search products">
+                <button id="search-btn" title="Search" type="submit">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+            </form>
+            <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul id="nav-menu">
+                <li><a href="index.html" title="Home" class="nav-link">🏠<span class="nav-label">Home</span></a></li>
+           ite      <li><a href="products.html" title="Products" class="nav-link">🛍️<span class="nav-label">Products</span></a></li>
+                <li><a href="about.html" title="About Us" class="nav-link">🏪<span class="nav-label">About</span></a></li>
+                <li><a href="contact.html" title="Contact" class="nav-link">📧<span class="nav-label">Contact</span></a></li>
+                <li><a href="cart.html" title="Cart" class="nav-link">🛒<span class="cart-count"></span><span class="nav-label">Cart</span></a></li>
+                <li><a href="admin.html" title="Admin" class="nav-link">⚙️<span class="nav-label">Admin</span></a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="cart-hero">
+            <h1>Your Shopping Cart</h1>
+            <p>Review your items and proceed to checkout</p>
+        </section>
+
+        <div class="container">
+            <section class="cart-section">
+                <div class="cart-container">
+                    <div class="cart-items-section">
+                        <h2>Your Items</h2>
+                        <div id="cart-items" class="cart-items">
+                            <div class="empty-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <h3>Your cart is empty</h3>
+                                <p>Add some beautiful bridal wear to get started!</p>
+                                <a href="products.html" class="btn">Browse Products</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-summary-section">
+                        <div class="cart-summary-card">
+                            <h2>Order Summary</h2>
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">Ksh 0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping:</span>
+                                    <span id="shipping">Ksh 0.00</span>
+                                </div>
+                                <div class="summary-row total-row">
+                                    <span>Total:</span>
+                                    <span id="total-price">Ksh 0.00</span>
+                                </div>
+                            </div>
+                            <div class="payment-info">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure Payment</span>
+                            </div>
+                            <button class="pay-btn" id="new-pay-button" onclick="window.location.href='checkout.html'" title="Proceed to Checkout">
+                                <i class="fas fa-credit-card"></i>
+                                Pay Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+        <div class="social-media">
+            <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="https://facebook.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        📱<span class="link-label">Facebook</span>
+                    </a>
+                    <a href="https://twitter.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        �<span class="link-label">Twitter</span>
+                    </a>
+                    <a href="https://instagram.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        📷<span class="link-label">Instagram</span>
+                    </a>
+                    <a href="https://pinterest.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        �<span class="link-label">Pinterest</span>
+                    </a>
+                </div>
+        </div>
+    </footer>
+
+
+
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

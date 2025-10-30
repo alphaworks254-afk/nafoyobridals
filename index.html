@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nafoyo bridals - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="search-styles.css">
+    <link rel="stylesheet" href="fonts/fontawesome/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lato:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="new-admin-auth.js" defer></script>
+    <style>
+        .admin-login-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .login-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }                        
+            color: #ff69b4;
+            margin-bottom: 1.5rem;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 2px solid #ff69b4;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .login-form button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        .login-form button:hover {
+            background: #ff4da6;
+            transform: scale(1.05);
+        }
+        .login-error {
+            color: red;
+            margin-top: 1rem;
+            display: none;
+            font-size: 0.9rem;
+            padding: 0.5rem;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+        .timer {
+            color: #666;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            fill: white;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">NafoyoBridals</div>
+            <form class="search-form search-container" role="search">
+                <input type="text" id="search-input" placeholder="Search products..." aria-label="Search products">
+                <button id="search-btn" title="Search" type="submit">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+            </form>
+            <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul id="nav-menu">
+                <li><a href="index.html" title="Home" class="nav-link">🏠<span class="nav-label">Home</span></a></li>
+                <li><a href="products.html" title="Products" class="nav-link">🛍️<span class="nav-label">Products</span></a></li>
+                <li><a href="about.html" title="About Us" class="nav-link">🏪<span class="nav-label">About</span></a></li>
+                <li><a href="contact.html" title="Contact" class="nav-link">📧<span class="nav-label">Contact</span></a></li>
+                <li><a href="cart.html" title="Cart" class="nav-link">🛒<span class="cart-count"></span><span class="nav-label">Cart</span></a></li>
+                <li><a href="admin.html" title="Admin" class="nav-link">⚙️<span class="nav-label">Admin</span></a></li>
+            </ul>
+        </nav>
+
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Welcome to NafoyoBridals</h1>
+            <p>Discover the latest bridal fashion trends and shop your favorite wedding attire.</p>
+            <a href="products.html" class="btn">Shop Now</a>
+        </section>
+        <div class="container">
+            <section class="featured-products">
+                <h2>Featured Products</h2>
+                <div class="product-list">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/0-6495_gown-wedding-dress-png-clip-art-wedding-gown-png.png" alt="Elegant Wedding Gown">
+                    </div>
+                    <h2>Elegant Wedding Gown</h2>
+                    <p>Ksh 300.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Elegant%20Wedding%20Gown&price=300&image=img/0-6495_gown-wedding-dress-png-clip-art-wedding-gown-png.png'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Elegant Wedding Gown', 300, 'img/0-6495_gown-wedding-dress-png-clip-art-wedding-gown-png.png', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Elegant Wedding Gown', 1)">+</button>
+                        <button onclick="adjustStock('Elegant Wedding Gown', -1)">-</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/goun 3.webp" alt="Vintage Wedding Gown">
+                    </div>
+                    <h2>Vintage Wedding Gown</h2>
+                    <p>Ksh 250.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Vintage%20Wedding%20Gown&price=250&image=img/goun%203.webp'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Vintage Wedding Gown', 250, 'img/goun 3.webp', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Vintage Wedding Gown', 1)">+</button>
+                        <button onclick="adjustStock('Vintage Wedding Gown', -1)">-</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/goun 4.jpeg" alt="Modern Wedding Gown">
+                    </div>
+                    <h2>Modern Wedding Gown</h2>
+                    <p>Ksh 400.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Modern%20Wedding%20Gown&price=400&image=img/goun%204.jpeg'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Modern Wedding Gown', 400, 'img/goun 4.jpeg', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Modern Wedding Gown', 1)">+</button>
+                        <button onclick="adjustStock('Modern Wedding Gown', -1)">-</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/goun 5.jpg" alt="Classic Wedding Gown">
+                    </div>
+                    <h2>Classic Wedding Gown</h2>
+                    <p>Ksh 350.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Classic%20Wedding%20Gown&price=350&image=img/goun%205.jpg'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Classic Wedding Gown', 350, 'img/goun 5.jpg', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Classic Wedding Gown', 1)">+</button>
+                        <button onclick="adjustStock('Classic Wedding Gown', -1)">-</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/goun 6.jpg" alt="Groom Suit">
+                    </div>
+                    <h2>Groom Gown</h2>
+                    <p>Ksh 180.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Groom%20Suit&price=180&image=img/goun%206.jpg'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Groom Gown', 180, 'img/goun 6.jpg', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Groom Gown', 1)">+</button>
+                        <button onclick="adjustStock('Groom Gown', -1)">-</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/goun 9.jpeg" alt="Veil">
+                    </div>
+                    <h2>Bridal Gown</h2>
+                    <p>Ksh 50.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Veil&price=50&image=img/goun%209.jpeg'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Bridal goun', 50, 'img/goun 9.jpeg', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Bridal goun', 1)">+</button>
+                        <button onclick="adjustStock('Bridal goun', -1)">-</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/goun7.jpeg" alt="Tie">
+                    </div>
+                    <h2>Mermaid Gown</h2>
+                    <p>Ksh 30.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Tie&price=30&image=img/goun7.jpeg'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Meermaid goun', 30, 'img/goun7.jpeg', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Meermaid goun', 1)">+</button>
+                        <button onclick="adjustStock('Meermaid goun', -1)">-</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/goun2.jpg" alt="Shoes">
+                    </div>
+                    <h2>Long Tail Dress</h2>
+                    <p>Ksh 80.00</p>
+                    <p class="stock-info">10 in stock</p>
+                    <div class="product-actions">
+                        <button class="view-product" onclick="window.location.href='product.html?product=Long%20tail%20dress&price=80&image=img/goun2.jpg'">View</button>
+                        <button class="add-to-cart" onclick="addToCart('Long tail dress', 80, 'img/goun2.jpg', null, 1, undefined, this)">Add to Cart</button>
+                    </div>
+                    <div class="admin-stock-controls" style="display: none;">
+                        <button onclick="adjustStock('Long tail dress', 1)">+</button>
+                        <button onclick="adjustStock('Long tail dress', -1)">-</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="https://facebook.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        📱<span class="link-label">Facebook</span>
+                    </a>
+                    <a href="https://twitter.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        🐦<span class="link-label">Twitter</span>
+                    </a>
+                    <a href="https://instagram.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        📷<span class="link-label">Instagram</span>
+                    </a>
+                    <a href="https://pinterest.com/nafoyo" target="_blank" rel="noopener noreferrer" class="social-link">
+                        📌<span class="link-label">Pinterest</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NafoyoBridals. All rights reserved.</p>
+            <p>Developed by <a href="https://alphaworks254.com" target="_blank" rel="noopener noreferrer" class="dev-link">
+                💻<span class="link-label">Alphaworks254</span>
+            </a></p>
+        </div>
+
+
+
+
+    <!-- Loading Spinner Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <img src="img/spinner.png" alt="Loading...">
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="product-management.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>
+</html>
